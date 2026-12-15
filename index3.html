@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
-<meta name="app-version" content="2026-12-15.2" />
+<meta name="app-version" content="2026-12-15.3" />
 <meta name="app-updated" content="15 Dec 2026" />
 <title>Madeira 2027 (Combined Option 3) — Optimised Plans & Dual-Option Funchal Day</title>
 <meta name="description" content="Combined Option 3 Madeira 2027 guide: Option 1 optimised logistics mapped onto Option 2 dates (Full 10-Day Plan: Day 1 Arrival through Day 10 Departure) with a coordinated 2-column Dual-Option Funchal Day on Sat 13 Mar." />
@@ -117,7 +117,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* Primary Nav Tabs */
 .tab-bar {
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(6, 1fr);
   background: #eef4f3; padding: 5px; gap: 4px; border-bottom: 1px solid var(--border); flex-shrink: 0;
 }
 .tab-btn {
@@ -756,7 +756,7 @@ body.tv-mode .brand-title { font-size: 20px; }
       <span class="urgent-pill">⚠️ Urgent Action</span>
       <span class="urgent-full">
         <strong>SIMplifica 180-day PR trail slots for March 2027 are OPEN NOW!</strong>
-        Book your own permits on <a class="urgent-link" href="https://simplifica.madeira.gov.pt/" target="_blank" rel="noopener">simplifica.madeira.gov.pt</a> — ALL 3 PR hike days are on weekdays (€24.00/pp total): PR8 Tue 9 (€4.50), PR6/6.1 Thu 11 (€4.50–€9), PR1 Fri 12 (€10.50 incl. PR1.2) — see Safety tab for exact 30-min slots &amp; <strong>download QR codes offline</strong> (zero mountain signal).
+        Book your own permits on <a class="urgent-link" href="https://simplifica.madeira.gov.pt/" target="_blank" rel="noopener">simplifica.madeira.gov.pt</a> — ALL 3 PR hike days are on weekdays (€24.00/pp total): PR8 Tue 9 (€4.50), PR6/6.1 Thu 11 (€4.50–€9), PR1 Fri 12 (€10.50 incl. PR1.2) — see <a class="urgent-link" href="#tab=bookings" onclick="setTab('bookings');return false;">🎟️ Book tab</a> for exact 30-min slots &amp; <strong>download QR codes offline</strong> (zero mountain signal).
         <em>Good news:</em> Dates finish 2 weeks <strong>before the 1 Apr 2027 fee hike</strong> (€15–€18/pp)!
       </span>
       <span class="urgent-mini">
@@ -774,6 +774,7 @@ body.tv-mode .brand-title { font-size: 20px; }
         <button class="tab-btn active" data-tab="schedule"><span class="t-ico">📅</span><span>10 Days</span></button>
         <button class="tab-btn" data-tab="directory"><span class="t-ico">🏆</span><span>All 29</span></button>
         <button class="tab-btn" data-tab="budget"><span class="t-ico">🚌</span><span>Bus &amp; €</span></button>
+        <button class="tab-btn" data-tab="bookings"><span class="t-ico">🎟️</span><span>Book</span></button>
         <button class="tab-btn" data-tab="safety"><span class="t-ico">⚠️</span><span>Safety</span></button>
         <button class="tab-btn" data-tab="extras"><span class="t-ico">✨</span><span>Extras</span></button>
       </nav>
@@ -1285,13 +1286,14 @@ function locatePoint(lat, lon, layerName) {
 }
 
 /* ==========================================================================
-   SIDE PANEL RENDERERS (5 TABS)
+   SIDE PANEL RENDERERS (6 TABS)
    ========================================================================== */
 function renderPanel() {
   const el = document.getElementById('panelScroll');
   if (state.tab === 'schedule') renderScheduleTab(el);
   else if (state.tab === 'directory') renderDirectoryTab(el);
   else if (state.tab === 'budget') renderBudgetTab(el);
+  else if (state.tab === 'bookings') renderBookingsTab(el);
   else if (state.tab === 'safety') renderSafetyTab(el);
   else if (state.tab === 'extras') renderExtrasTab(el);
 }
@@ -1633,26 +1635,9 @@ function renderBudgetTab(el) {
   `;
 }
 
-function renderSafetyTab(el) {
+function renderBookingsTab(el) {
   el.innerHTML = `
-    <h3 style="margin:0 0 8px;font-size:15px;color:var(--brand)">⚠️ Major Safety Hazards &amp; Booking Guide</h3>
-
-    <div class="info-callout" style="margin-bottom:10px">
-      <strong>Self-Guided Reference Only (Own Navigation &amp; Safety):</strong> This guide is for independent planning — not a guided or led itinerary. You are responsible for your own navigation and personal safety: bring dedicated offline maps/GPS, follow official trail markers, and assess your own fitness, weather, gear, and insurance before participating.
-    </div>
-
-    <div class="hazard-box" style="margin-top:0">
-      <strong>⚠️ Critical Madeira Trail &amp; Activity Hazards (Personal Safety Reference)</strong>
-      <ul>
-        <li><strong>Levada Steep Drops (PR6, Levada Nova, PR14, Tornos):</strong> Narrow concrete water-channel paths with sheer valley drops and <em>limited or zero railings</em>. Yield calmly to oncoming walkers by hugging the rock wall — never step backward for photos!</li>
-        <li><strong>Exposed 300 m Sea Cliffs (Vereda do Larano &amp; PR8):</strong> Narrow dirt treads with minimal barriers and fierce crosswinds. <strong>Avoid Larano in heavy rain/mud!</strong></li>
-        <li><strong>Unlit Wet Rock Tunnels (PR1 &amp; Levada Nova):</strong> Pitch-black, dripping, low stone ceilings — carry your own <strong>headtorch</strong> (or charged phone torch) and waterproof grip boots.</li>
-        <li><strong>High-Altitude Mountain Weather (PR1 at 1,818–1,862 m):</strong> Even if Funchal is 20°C and sunny, peaks can drop to 4–8°C with freezing mist &amp; sudden closures. Pack warm fleece + wind/rain shell!</li>
-        <li><strong>Zero Signal at Trailheads:</strong> Screenshot/download ALL SIMplifica QR permits &amp; offline maps before leaving the Villa.</li>
-        <li><strong>Wild Atlantic Swell (Porto Moniz, Seixal, Ribeira da Janela, Garajau):</strong> Respect lifeguards &amp; red flags; sharp volcanic basalt rock &amp; cool ~18°C March water.</li>
-        <li><strong>Emergency Numbers:</strong> EU Emergency <strong>112</strong> · IFCN Trail Status: <a href="https://ifcn.madeira.gov.pt/" target="_blank" rel="noopener">ifcn.madeira.gov.pt</a> · Live Webcams: <a href="https://www.netmadeira.com/webcams-madeira" target="_blank" rel="noopener">netmadeira.com</a>.</li>
-      </ul>
-    </div>
+    <h3 style="margin:0 0 8px;font-size:15px;color:var(--brand)">🎟️ Permits, 30-Minute Slots &amp; Key Bookings</h3>
 
     <div class="card">
       <div style="font-weight:800;font-size:13px;color:var(--brand);margin-bottom:4px">🎟️ SIMplifica 30-Minute Permit Booking Guide (Option 3)</div>
@@ -1686,6 +1671,29 @@ function renderSafetyTab(el) {
           </div>
         </div>`;
       }).join('')}
+    </div>
+  `;
+}
+
+function renderSafetyTab(el) {
+  el.innerHTML = `
+    <h3 style="margin:0 0 8px;font-size:15px;color:var(--brand)">⚠️ Trail Safety, Weather Swaps &amp; Credits</h3>
+
+    <div class="info-callout" style="margin-bottom:10px">
+      <strong>Self-Guided Reference Only (Own Navigation &amp; Safety):</strong> This guide is for independent planning — not a guided or led itinerary. You are responsible for your own navigation and personal safety: bring dedicated offline maps/GPS, follow official trail markers, and assess your own fitness, weather, gear, and insurance before participating.
+    </div>
+
+    <div class="hazard-box" style="margin-top:0">
+      <strong>⚠️ Critical Madeira Trail &amp; Activity Hazards (Personal Safety Reference)</strong>
+      <ul>
+        <li><strong>Levada Steep Drops (PR6, Levada Nova, PR14, Tornos):</strong> Narrow concrete water-channel paths with sheer valley drops and <em>limited or zero railings</em>. Yield calmly to oncoming walkers by hugging the rock wall — never step backward for photos!</li>
+        <li><strong>Exposed 300 m Sea Cliffs (Vereda do Larano &amp; PR8):</strong> Narrow dirt treads with minimal barriers and fierce crosswinds. <strong>Avoid Larano in heavy rain/mud!</strong></li>
+        <li><strong>Unlit Wet Rock Tunnels (PR1 &amp; Levada Nova):</strong> Pitch-black, dripping, low stone ceilings — carry your own <strong>headtorch</strong> (or charged phone torch) and waterproof grip boots.</li>
+        <li><strong>High-Altitude Mountain Weather (PR1 at 1,818–1,862 m):</strong> Even if Funchal is 20°C and sunny, peaks can drop to 4–8°C with freezing mist &amp; sudden closures. Pack warm fleece + wind/rain shell!</li>
+        <li><strong>Zero Signal at Trailheads:</strong> Screenshot/download ALL SIMplifica QR permits &amp; offline maps before leaving the Villa.</li>
+        <li><strong>Wild Atlantic Swell (Porto Moniz, Seixal, Ribeira da Janela, Garajau):</strong> Respect lifeguards &amp; red flags; sharp volcanic basalt rock &amp; cool ~18°C March water.</li>
+        <li><strong>Emergency Numbers:</strong> EU Emergency <strong>112</strong> · IFCN Trail Status: <a href="https://ifcn.madeira.gov.pt/" target="_blank" rel="noopener">ifcn.madeira.gov.pt</a> · Live Webcams: <a href="https://www.netmadeira.com/webcams-madeira" target="_blank" rel="noopener">netmadeira.com</a>.</li>
+      </ul>
     </div>
 
     <div class="card">
@@ -1828,6 +1836,7 @@ window.toggleBudget = function(k, val) { state.budgetToggles[k] = val; renderPan
 
 function setTab(tab) {
   state.tab = tab;
+  if (window.innerWidth <= 900) setMobileView('guide');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   if (tab === 'extras' && !document.getElementById('chkExtras').checked) {
     document.getElementById('chkExtras').checked = true; layerGroups.extras.addTo(map);
