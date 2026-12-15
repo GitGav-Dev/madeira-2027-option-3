@@ -4,6 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
+<meta name="app-version" content="2026-12-15.1" />
+<meta name="app-updated" content="15 Dec 2026" />
 <title>Madeira 2027 (Combined Option 3) — Optimised Plans & Dual-Option Funchal Day</title>
 <meta name="description" content="Combined Option 3 Madeira 2027 guide: Option 1 optimised logistics mapped onto Option 2 dates (Full 10-Day Plan: Day 1 Arrival through Day 10 Departure) with a coordinated 2-column Dual-Option Funchal Day on Sat 13 Mar." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -411,13 +413,23 @@ button { font-family: inherit; cursor: pointer; }
 .mode-opt.active { border-color: var(--brand); background: #e0f2fe; color: var(--brand-dark); }
 .check-row {
   display: flex; align-items: flex-start; gap: 9px; padding: 9px 10px;
-  border: 1px solid var(--border); border-radius: 10px; margin-bottom: 7px; background: #fff; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 10px; margin-bottom: 7px; background: #fff;
 }
-.check-row.done { opacity: 0.62; background: #f8faf9; }
-.check-row.done .chk-title { text-decoration: line-through; }
-.check-row input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--emerald); flex-shrink: 0; }
-.prog-bar { height: 8px; background: #dce5e3; border-radius: 99px; overflow: hidden; margin: 6px 0 12px; }
-.prog-fill { height: 100%; background: var(--emerald); transition: width 0.25s; }
+.action-num {
+  width: 22px; height: 22px; border-radius: 99px; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+}
+.update-banner {
+  display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: linear-gradient(90deg, #ecfdf5, #d1fae5); border-bottom: 1.5px solid #34d399;
+  padding: 7px 14px; font-size: 12px; color: #065f46; flex-shrink: 0; z-index: 955;
+}
+.update-banner.show { display: flex; }
+.update-btn {
+  background: #059669; color: #fff; border: none; border-radius: 99px;
+  padding: 5px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.update-btn:hover { background: #047857; }
 
 table.mini-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 8px 0; }
 table.mini-tbl th, table.mini-tbl td { border-bottom: 1px solid var(--border); padding: 7px 6px; text-align: left; vertical-align: top; }
@@ -729,7 +741,7 @@ body.tv-mode .brand-title { font-size: 20px; }
       <div class="brand-logo" aria-hidden="true">🏔️</div>
       <div style="min-width:0">
         <div class="brand-title">Madeira 2027 (Combined Option 3) · Optimised Plans &amp; Dual Funchal Day</div>
-        <div class="brand-sub">Mon 8 – Wed 17 Mar 2027 (Full 10-Day Plan incl. Arrival &amp; Departure) · Villa: Bela Vista 14</div>
+        <div class="brand-sub">Mon 8 – Wed 17 Mar 2027 (Full 10-Day Plan) · Villa: Bela Vista 14 · Updated 15 Dec 2026</div>
       </div>
     </div>
     <div class="header-actions">
@@ -737,6 +749,12 @@ body.tv-mode .brand-title { font-size: 20px; }
       <button id="btnPrint" class="hdr-btn" title="Open Printable / PDF Trip Cheat-Sheet">🖨️ <span class="btn-lbl">Cheat-Sheet</span></button>
     </div>
   </header>
+
+  <!-- Live Update Notification Banner (auto-shown if a newer GitHub Pages version is detected mid-session) -->
+  <div id="updateBanner" class="update-banner" role="status" aria-live="polite">
+    <span id="updateBannerMsg"><strong>🔄 A newer version of this itinerary is live on GitHub.</strong> Refresh to see the latest updates.</span>
+    <button id="btnApplyUpdate" class="update-btn" type="button">Load Latest Version</button>
+  </div>
 
   <!-- Urgent SIMplifica Booking Alert Banner -->
   <div id="urgentBanner" class="urgent-banner">
@@ -896,7 +914,6 @@ const state = {
   transportModel: 'public', // 'public' | 'oddcars' | 'minibus'
   day5Choice: 'A', // 'A' = Monte & Toboggan (€54), 'B' = Whale Watching & Blandy's (€52)
   budgetToggles: { permits: true, attractions: true, padel: false, ebike: false, pr18: false },
-  checklist: JSON.parse(localStorage.getItem('madeira2027_opt3_chk') || '{}'),
   tvMode: false,
   baseLayer: 'topo'
 };
@@ -1663,11 +1680,8 @@ function renderBudgetTab(el) {
 }
 
 function renderSafetyTab(el) {
-  const doneCount = DATA.checklist.filter(c => state.checklist[c.id]).length;
-  const pct = Math.round((doneCount / DATA.checklist.length) * 100);
-
   el.innerHTML = `
-    <h3 style="margin:0 0 8px;font-size:15px;color:var(--brand)">⚠️ Major Safety Hazards &amp; Booking Checklist</h3>
+    <h3 style="margin:0 0 8px;font-size:15px;color:var(--brand)">⚠️ Major Safety Hazards &amp; Booking Guide</h3>
 
     <div class="info-callout" style="margin-bottom:10px">
       <strong>Self-Guided Reference Only (Own Navigation &amp; Safety):</strong> This guide is for independent planning — not a guided or led itinerary. You are responsible for your own navigation and personal safety: bring dedicated offline maps/GPS, follow official trail markers, and assess your own fitness, weather, gear, and insurance before participating.
@@ -1701,21 +1715,23 @@ function renderSafetyTab(el) {
     </div>
 
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong style="font-size:13px;color:var(--brand)">✅ Personal Booking &amp; Prep Checklist (${doneCount}/${DATA.checklist.length})</strong>
-        <span style="font-size:11.5px;font-weight:700;color:var(--emerald)">${pct}% Ready</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong style="font-size:13px;color:var(--brand)">📋 Key Booking &amp; Prep Action List (${DATA.checklist.length} Items)</strong>
+        <span style="font-size:11px;font-weight:700;color:var(--muted)">Updated ${APP_UPDATED}</span>
       </div>
-      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
-      ${DATA.checklist.map(c => `
-        <label class="check-row ${state.checklist[c.id]?'done':''}" style="${c.isGroup?'border-color:#818cf8;background:#eef2ff;':''}">
-          <input type="checkbox" ${state.checklist[c.id]?'checked':''} onchange="toggleCheck('${c.id}', this.checked)" />
+      ${DATA.checklist.map((c, idx) => {
+        const numBg = c.isGroup ? '#e0e7ff' : c.priority==='high' ? '#fee2e2' : c.priority==='med' ? '#fef3c7' : '#ccfbf1';
+        const numCol = c.isGroup ? '#3730a3' : c.priority==='high' ? '#b91c1c' : c.priority==='med' ? '#b45309' : '#0f766e';
+        return `
+        <div class="check-row" style="${c.isGroup?'border-color:#818cf8;background:#eef2ff;':''}">
+          <span class="action-num" style="background:${numBg};color:${numCol}">${idx + 1}</span>
           <div>
-            <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:${c.isGroup?'#3730a3':c.priority==='high'?'#b91c1c':c.priority==='med'?'#b45309':'#0f766e'}">${c.when}</div>
-            <div class="chk-title" style="font-size:12.5px;font-weight:700;margin:2px 0">${c.title}</div>
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:${numCol}">${c.when}</div>
+            <div style="font-size:12.5px;font-weight:700;margin:2px 0">${c.title}</div>
             <div style="font-size:11.5px;color:var(--muted);line-height:1.4">${c.detail}</div>
           </div>
-        </label>
-      `).join('')}
+        </div>`;
+      }).join('')}
     </div>
 
     <div class="card">
@@ -1832,7 +1848,7 @@ function buildPrintSheet() {
 
   document.getElementById('print-sheet').innerHTML = `
     <h1>Madeira 2027 (Combined Option 3) — Optimised Plans &amp; Dual-Option Funchal Day</h1>
-    <div><strong>Dates:</strong> Mon 8 Mar – Wed 17 Mar 2027 (Full 10-Day Plan incl. Day 1 Arrival &amp; Day 10 Departure) · <strong>Base Villa:</strong> ${DATA.villa.address} (${DATA.villa.coords[0].toFixed(5)}, ${DATA.villa.coords[1].toFixed(5)}) · <strong>Nearby Supermarkets:</strong> Pingo Doce SA (~1.1 km), Continente SA (~1.2 km), Amanhecer O Pilar (~1.25 km) &amp; Continente MadeiraShopping (~2.6 km, daily 09:00–23:00) · <strong>Decathlon Funchal:</strong> ${DATA.villa.decathlon.address} (~1.6 km / 4–5 min drive, daily 09:00–21:00)</div>
+    <div><strong>Updated:</strong> ${APP_UPDATED} · <strong>Dates:</strong> Mon 8 Mar – Wed 17 Mar 2027 (Full 10-Day Plan incl. Day 1 Arrival &amp; Day 10 Departure) · <strong>Base Villa:</strong> ${DATA.villa.address} (${DATA.villa.coords[0].toFixed(5)}, ${DATA.villa.coords[1].toFixed(5)}) · <strong>Nearby Supermarkets:</strong> Pingo Doce SA (~1.1 km), Continente SA (~1.2 km), Amanhecer O Pilar (~1.25 km) &amp; Continente MadeiraShopping (~2.6 km, daily 09:00–23:00) · <strong>Decathlon Funchal:</strong> ${DATA.villa.decathlon.address} (~1.6 km / 4–5 min drive, daily 09:00–21:00)</div>
     <div class="p-alert">
       <strong>URGENT SIMPLIFICA ALERT (ALL WEEKDAYS · €24.00/pp Individual Tickets):</strong> Book at <strong>simplifica.madeira.gov.pt</strong> &amp; download QRs offline: <strong>PR8</strong> Tue 9 Mar [09:00–09:30, €4.50] · <strong>PR6.1 Risco</strong> [10:00–10:30] + <strong>PR6 25 Fontes</strong> [10:30–11:00 or 11:00–11:30] Thu 11 Mar (€9.00 both / €4.50 PR6 or PR14 — TWO separate slots!) · <strong>PR1 Full Crossing</strong> Fri 12 Mar [08:30–09:00 or 09:00–09:30, €10.50 — ALREADY includes PR1.2 exit; do NOT buy PR1.2 separately!]. (Day 9 Vereda do Larano is free — no permit needed!)<br>
       <strong>SELF-GUIDED &amp; AI-GENERATED:</strong> This guide was created with AI for informal planning — always verify routes, trail status, timetables, and fees with official sources. You are responsible for your own navigation and safety (use dedicated offline trail maps &amp; local signage). All walks and activities are undertaken entirely at your own risk; the publisher accepts no responsibility for any injury, loss, or damages.<br>
@@ -1880,11 +1896,6 @@ window.setDirFilter = function(f) { state.dirFilter = f; renderPanel(); };
 window.setTransportModel = function(m) { state.transportModel = m; renderPanel(); };
 window.setDay5Choice = function(c) { state.day5Choice = c; renderPanel(); };
 window.toggleBudget = function(k, val) { state.budgetToggles[k] = val; renderPanel(); };
-window.toggleCheck = function(id, val) {
-  state.checklist[id] = val;
-  localStorage.setItem('madeira2027_opt3_chk', JSON.stringify(state.checklist));
-  renderPanel();
-};
 
 function setTab(tab) {
   state.tab = tab;
@@ -2089,6 +2100,72 @@ if (window.innerWidth <= 768) {
   document.getElementById('btnToggleBanner').textContent = 'Show Details';
 }
 
+/* ==========================================================================
+   LIVE GITHUB PAGES AUTO-UPDATE CHECKER (BYPASSES STALE BROWSER CACHE)
+   ========================================================================== */
+const APP_VERSION = (document.querySelector('meta[name="app-version"]') || {}).content || '';
+const APP_UPDATED = (document.querySelector('meta[name="app-updated"]') || {}).content || '';
+let lastUpdateCheckAt = 0;
+let pendingLatestVer = null;
+
+function reloadToLatestVersion(ver) {
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set('v', ver);
+    location.replace(url.toString());
+  } catch (_) {
+    location.reload();
+  }
+}
+
+function showUpdateBanner(latestVer, latestDate) {
+  pendingLatestVer = latestVer;
+  const banner = document.getElementById('updateBanner');
+  const msg = document.getElementById('updateBannerMsg');
+  if (msg) {
+    msg.innerHTML = '<strong>🔄 Newer itinerary version live on GitHub' + (latestDate ? ' (Updated ' + latestDate + ')' : '') + '.</strong> Tap to load the latest changes.';
+  }
+  if (banner) banner.classList.add('show');
+}
+
+async function checkForAppUpdate(allowAutoReload) {
+  if (!APP_VERSION || !location.protocol.startsWith('http')) return;
+  const now = Date.now();
+  if (!allowAutoReload && now - lastUpdateCheckAt < 120000) return; // throttle background checks to >=2 mins
+  lastUpdateCheckAt = now;
+  try {
+    const res = await fetch(location.pathname + '?_vchk=' + now, { cache: 'no-store' });
+    if (!res.ok) return;
+    const text = await res.text();
+    const vm = text.match(/<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i);
+    if (!vm || !vm[1] || vm[1] === APP_VERSION) return;
+    const latestVer = vm[1];
+    const dm = text.match(/<meta\s+name=["']app-updated["']\s+content=["']([^"']+)["']/i);
+    const latestDate = dm ? dm[1] : '';
+    const reloadKey = 'madeira_reloaded_' + location.pathname;
+    const gate = document.getElementById('disclaimerBackdrop');
+    const gateStillOpen = !!(gate && !gate.classList.contains('hidden'));
+    // Silently auto-reload once on fresh page open (or while disclaimer gate is still up) so users never read a stale copy
+    if ((allowAutoReload || gateStillOpen) && sessionStorage.getItem(reloadKey) !== latestVer) {
+      sessionStorage.setItem(reloadKey, latestVer);
+      reloadToLatestVersion(latestVer);
+      return;
+    }
+    // Otherwise (mid-reading in an already-open tab), show an impossible-to-miss one-tap refresh banner
+    showUpdateBanner(latestVer, latestDate);
+  } catch (_) {
+    // Offline or network hiccup — fail silently so offline mountain use is unaffected
+  }
+}
+
+const btnApplyUpdate = document.getElementById('btnApplyUpdate');
+if (btnApplyUpdate) {
+  btnApplyUpdate.onclick = () => reloadToLatestVersion(pendingLatestVer || String(Date.now()));
+}
+window.addEventListener('pageshow', (e) => { if (e.persisted) checkForAppUpdate(true); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkForAppUpdate(false); });
+setInterval(() => { if (document.visibilityState === 'visible') checkForAppUpdate(false); }, 15 * 60 * 1000);
+
 // Boot
 renderVillaMarker();
 renderExtraMarkers();
@@ -2098,6 +2175,7 @@ renderPanel();
 buildPrintSheet();
 applyHashState();
 initDisclaimerGate();
+checkForAppUpdate(true);
 window.addEventListener('resize', () => map.invalidateSize());
 </script>
 </body>
